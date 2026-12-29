@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { apps, profile, stickers } from "../src/content";
+import { apps, profile } from "../src/content";
 import { WindowManager, useWindows } from "./WindowManager";
 import { Window } from "./Window";
 import { StartMenu } from "./StartMenu";
 import { Taskbar } from "./Taskbar";
 type Actions = { recruiter: () => void; shutdown: () => void };
-const glyphs = ["☻", "▤", "▰", "▥", "✉", "▧", "⑂", ">_"];
+const glyphs = ["ID", "LOG", "DIR", "PUB", "@", "PDF", "GIT", ">_"];
 function Workspace({ recruiter, shutdown }: Actions) {
   const { windows, focused, open, close } = useWindows(),
     [menu, setMenu] = useState(false),
@@ -32,14 +32,10 @@ function Workspace({ recruiter, shutdown }: Actions) {
         <div className="watermark" aria-hidden="true">
           {profile.name}
         </div>
-        <div className="stickers">
-          {stickers.map((s) => (
-            <b key={s}>{s}</b>
-          ))}
-        </div>
         <div className="icon-grid">
           {apps.map((app, i) => (
             <button
+              aria-label={app}
               key={app}
               onDoubleClick={() => {
                 if (!matchMedia("(pointer: coarse), (max-width:767px)").matches)

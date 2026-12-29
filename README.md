@@ -12,6 +12,6 @@ Edit `src/content.ts` for the profile, skills, experience, projects, publication
 
 ## Navigation
 
-Press Start, then select the illustrated CRT to enter the desktop. Double-click an icon with a mouse, tap on mobile, or focus an icon and press Enter. Drag a title bar to move its window. Restore minimized windows from the taskbar. Escape closes the Start menu or the focused window.
+Select Start session on the CRT to enter the desktop, or open the text portfolio directly. Double-click an icon with a mouse, tap on mobile, or focus an icon and press Enter. Drag a title bar to move its window. Restore minimized windows from the taskbar. Escape closes the Start menu or the focused window.
 
-Choose Recruiter mode from Start or the mobile banner for a scrollable portfolio. Shut down from Start to return to boot. The desk uses lightweight CSS illustration and respects reduced-motion preferences.
+Choose Recruiter mode from Start or the mobile banner for a scrollable portfolio. Shut down from Start to return to the workstation. The desk uses a compressed original workstation image with parallax and respects reduced-motion preferences.
