@@ -350,41 +350,39 @@ time small {
   }
 }
 
+/* Drafting-paper desktop and engraved application pictograms. */
 .desktop-area {
-  background-color: #283b36;
+  background-color: #d4d2c4;
   background-image:
-    linear-gradient(135deg, #263933aa, #30473d33), url("/terrain.svg");
-  background-size: cover;
-  background-position: center;
-  color: #e2e5d9;
+    linear-gradient(#737c6f1c 1px, transparent 1px),
+    linear-gradient(90deg, #737c6f1c 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: #263b34;
 }
 .watermark {
-  top: 12%;
   left: auto;
-  right: 5%;
-  font-family: var(--mono);
-  font-size: clamp(27px, 4.3vw, 70px);
+  right: 6%;
+  top: auto;
+  bottom: 9%;
+  font: clamp(23px, 4vw, 58px) var(--mono);
+  color: #707c6d;
   letter-spacing: -0.07em;
-  color: #a8b9a255;
+  border-block: 1px solid #9ba496;
+  padding: 6px 0;
 }
-.icon-grid strong,
-.icon-grid button:nth-child(n) strong {
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  width: 43px;
-  height: 35px;
-  border: 1px solid #98ab99;
-  background: #33483e;
-  box-shadow:
-    inset 0 0 0 3px #26372f,
-    2px 2px #17281f;
-  color: #dce4cc;
+.file-symbol {
+  width: 38px;
+  height: 38px;
+  stroke: #30443c;
+  fill: #f5f0dd;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  margin-bottom: 5px;
+  filter: drop-shadow(1px 2px 0 #889184);
 }
 .icon-grid button:hover {
-  background: #405348;
-  border-color: #a4b29e;
+  background: #edf0dc;
+  border-color: #788575;
 }
 .window,
 .taskbar,
@@ -584,5 +582,78 @@ time small {
   .watermark {
     top: auto;
     bottom: 10%;
+  }
+}
+
+.startup {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #0e1210;
+  color: #e4e7da;
+  font: 15px var(--mono);
+  padding: 24px;
+}
+.power-panel,
+.post-log {
+  width: min(100%, 490px);
+  border: 1px solid #747d70;
+  background: #161c18;
+  padding: clamp(20px, 4vw, 40px);
+}
+.power-label {
+  color: #acb7a5;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid #475348;
+  padding-bottom: 14px;
+}
+.startup h1 {
+  font: clamp(20px, 4vw, 30px) var(--mono);
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+}
+.power-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.power-actions button {
+  border: 1px solid #7c897b;
+  padding: 8px 12px;
+}
+.power-actions button:first-child {
+  background: #e4e7da;
+  color: #162119;
+}
+.post-log dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.post-log dd,
+.post-log p {
+  font-size: 12px;
+  color: #aebf9f;
+}
+.sound-toggle {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  z-index: 12;
+  background: #ebeee4;
+  color: #324638;
+  border: 1px solid #a6afa4;
+  padding: 5px 9px;
+  border-radius: 3px;
+  font: 11px var(--mono);
+}
+
+@media (max-width: 767px) {
+  body:has(.atelier[data-engaged="true"]) .sound-toggle {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+    left: auto;
   }
 }

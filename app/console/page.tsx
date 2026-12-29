@@ -1,11 +1,39 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Home from "../page";
 import { MotionConfig } from "framer-motion";
 import { Desktop } from "../../components/Desktop";
 import { RecruiterMode } from "../../components/RecruiterMode";
 
 export default function ConsolePage() {
   const [reading, setReading] = useState(false);
+  const [embedded, setEmbedded] = useState<boolean | null>(null);
+  useEffect(() => {
+    const inside = window.parent !== window;
+    setEmbedded(inside);
+    if (!inside) return;
+    function click(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest("button,a"))
+        window.parent.postMessage("paperdesk:click", location.origin);
+    }
+    function key(event: KeyboardEvent) {
+      if (!event.repeat && event.target instanceof HTMLInputElement)
+        window.parent.postMessage("paperdesk:key", location.origin);
+    }
+    document.addEventListener("click", click, true);
+    document.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("click", click, true);
+      document.removeEventListener("keydown", key, true);
+    };
+  }, []);
+  if (embedded === null)
+    return (
+      <main className="startup">
+        <section className="post-log">PAPERDESK / FIRMWARE</section>
+      </main>
+    );
+  if (!embedded) return <Home />;
   return (
     <MotionConfig reducedMotion="user">
       {reading ? (

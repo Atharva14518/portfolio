@@ -12,6 +12,8 @@ Edit `src/content.ts` for the profile, skills, experience, projects, publication
 
 ## Navigation
 
+The firmware screen checks the renderer, preview image and fonts, then displays **Start session**. Starting enables synthesized fan ambience and mechanical input sounds. Use **Sound** to mute or restore them. Opening `/console/` directly starts the same sequence.
+
 Select **Approach workstation** or click the opening scene to move to the desk. Click the CRT or **Use the computer** to operate its desktop. **Back to desk** pulls the camera out and keeps open windows in place. Double-click an icon with a mouse or tap it on a phone. Drag a window by its title bar and restore minimized windows from the taskbar.
 
 Choose **Text portfolio** for a direct reading view. **Shut down** resets the session and returns to the wide shot. Three.js renders the original geometry in `components/workstation/model.ts`. The live desktop at `/console/` occupies the monitor surface. Devices without WebGL get static views and the same desktop. Reduced-motion mode switches camera positions immediately.
