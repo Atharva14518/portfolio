@@ -10,7 +10,8 @@ const mono = localFont({
   variable: "--mono",
 });
 export const metadata: Metadata = {
-  title: "Paperdesk — Portfolio",
+  title: "authatharv",
+  icons: { icon: "/authatharv-crt.svg" },
   description: "An interactive portfolio desktop.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

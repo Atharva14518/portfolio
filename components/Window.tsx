@@ -21,6 +21,7 @@ export function Window({
     <motion.section
       aria-label={name}
       inert={hidden}
+      data-app={name}
       className={"window " + (focused === name ? "focused" : "")}
       drag
       dragListener={false}
@@ -50,7 +51,7 @@ export function Window({
             controls.start(e);
         }}
       >
-        {name}
+        {name === "Portfolio" ? "authatharv / portfolio" : name}
         <span />
         <button aria-label={"Minimize " + name} onClick={() => minimize(name)}>
           −

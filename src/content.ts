@@ -1,6 +1,6 @@
 // EDIT THIS FILE to replace all placeholder content.
 export const profile = {
-  name: "{{NAME}}",
+  name: "authatharv",
   role: "{{ROLE}}",
   location: "{{CITY}}",
   tagline: "{{TAGLINE}}",
@@ -56,5 +56,11 @@ export const sections = [
   "Contact",
 ] as const;
 export type Section = (typeof sections)[number];
-export const apps = [...sections, "Resume.pdf", "GitHub", "Terminal"] as const;
+export const apps = [
+  ...sections,
+  "Resume.pdf",
+  "GitHub",
+  "Terminal",
+  "Portfolio",
+] as const;
 export type AppName = (typeof apps)[number];

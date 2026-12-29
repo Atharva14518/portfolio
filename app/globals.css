@@ -657,3 +657,137 @@ time small {
     left: auto;
   }
 }
+
+.firmware {
+  min-height: 100svh;
+  background: #050606;
+  color: #e8eae5;
+  padding: clamp(26px, 6vw, 88px);
+  font:
+    clamp(14px, 1.3vw, 19px)/1.6 var(--mono),
+    monospace;
+}
+.firmware header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.firmware h1 {
+  font: inherit;
+  font-weight: bold;
+}
+.firmware pre {
+  font: inherit;
+  margin: 2.4rem 0 1.4rem;
+  white-space: pre-wrap;
+}
+.beam {
+  animation: blink 0.85s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.firmware-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.firmware-actions button {
+  padding: 6px 12px;
+  font: inherit;
+  border: 1px solid #8f9994;
+}
+.firmware-actions button:first-child {
+  background: #e6e8e2;
+  color: #161c18;
+}
+.atelier[data-flat="false"] .approach-control {
+  inset: auto auto max(5%, 28px) 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+}
+.atelier[data-flat="false"] .approach-control span {
+  position: static;
+  display: block;
+  transform: none;
+}
+.orbit-guide {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 10px var(--mono);
+  color: #38443c;
+  pointer-events: none;
+}
+.desktop-area {
+  background-color: #547b7b;
+  background-image: radial-gradient(#ffffff24 0.65px, transparent 0.85px);
+  background-size: 4px 4px;
+  color: #faf8e8;
+}
+.window.focused header {
+  background: #324f65;
+}
+.window[data-app="Portfolio"] {
+  left: 18%;
+  top: 6%;
+  width: 77%;
+  height: 84%;
+  max-height: 88%;
+  background: #f8f6ec;
+}
+.window[data-app="Portfolio"] .window-body {
+  padding: 0;
+  flex: 1;
+  display: grid;
+}
+.folio-home {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: clamp(20px, 5vw, 56px);
+  color: #233539;
+  border-bottom: 5px solid #cba363;
+}
+.folio-address {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 12px var(--mono);
+}
+.folio-home h1 {
+  font:
+    600 clamp(42px, 7vw, 84px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+.folio-home nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border-top: 1px solid #adb7af;
+  padding-top: 14px;
+}
+.folio-home nav button {
+  font: 13px var(--mono);
+  color: #315968;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .window[data-app="Portfolio"] {
+    inset: 9% 3% auto;
+    width: 94%;
+    height: 72%;
+  }
+  .orbit-guide {
+    bottom: 15%;
+    font-size: 10px;
+  }
+}

@@ -1,4 +1,5 @@
 import * as T from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   CSS3DObject,
   CSS3DRenderer,
@@ -12,6 +13,7 @@ export function mountWorkstation(
   settled: (shot: Shot) => void,
   lost: () => void,
   enter: () => void,
+  approach: () => void,
 ) {
   const renderer = new T.WebGLRenderer({
     antialias: true,
@@ -81,6 +83,76 @@ export function mountWorkstation(
     toLook = new T.Vector3(),
     look = new T.Vector3();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = !reduced.matches;
+  controls.dampingFactor = 0.14;
+  controls.minDistance = 2.3;
+  controls.maxDistance = 50;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.minPolarAngle = 0.14;
+  controls.maxTargetRadius = 3;
+  controls.cursor.set(0, 1.65, 0);
+  let orbitFrame = 0,
+    impulse = 0;
+  function schedule() {
+    if (controls.enabled && !orbitFrame)
+      orbitFrame = requestAnimationFrame(orbit);
+  }
+  function orbit() {
+    orbitFrame = 0;
+    if (!controls.enabled) return;
+    if (Math.abs(impulse) > 0.0005) {
+      const step = reduced.matches ? impulse : impulse * 0.18;
+      const delta = camera.position.clone().sub(controls.target);
+      camera.position
+        .copy(controls.target)
+        .add(
+          delta.setLength(
+            T.MathUtils.clamp(
+              delta.length() * Math.exp(step),
+              controls.minDistance,
+              controls.maxDistance,
+            ),
+          ),
+        );
+      impulse -= step;
+    }
+    const changed = controls.update();
+    look.copy(controls.target);
+    draw();
+    if (changed || Math.abs(impulse) > 0.0005) schedule();
+  }
+  controls.addEventListener("change", schedule);
+  function wheel(event: WheelEvent) {
+    if (!controls.enabled) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    impulse = T.MathUtils.clamp(
+      impulse + event.deltaY * (event.deltaMode === 1 ? 0.032 : 0.0016),
+      -1,
+      1,
+    );
+    schedule();
+  }
+  const canvas = renderer.domElement;
+  canvas.addEventListener("wheel", wheel, { capture: true, passive: false });
+  let x = 0,
+    y = 0,
+    dragged = false;
+  canvas.onpointerdown = (e) => {
+    if (e.isPrimary) {
+      x = e.clientX;
+      y = e.clientY;
+      dragged = false;
+    } else dragged = true;
+  };
+  canvas.onpointermove = (e) => {
+    if (e.buttons && Math.hypot(e.clientX - x, e.clientY - y) > 5)
+      dragged = true;
+  };
+  canvas.onclick = () => {
+    if (!dragged && shot === "wide" && controls.enabled) approach();
+  };
   function targets() {
     const aspect = host.clientWidth / host.clientHeight;
     if (shot === "screen") {
@@ -104,9 +176,15 @@ export function mountWorkstation(
   function draw() {
     camera.lookAt(look);
     renderer.render(world, camera);
+    panel.style.visibility =
+      camera.position.z > glass.z + 0.18 ? "visible" : "hidden";
     css.render(screenWorld, camera);
   }
   function move(next: Shot, instant = false) {
+    controls.enabled = false;
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame = 0;
+    impulse = 0;
     shot = next;
     targets();
     fromPos.copy(camera.position);
@@ -121,7 +199,12 @@ export function mountWorkstation(
       look.lerpVectors(fromLook, toLook, mix);
       draw();
       if (t < 1) animation = requestAnimationFrame(step);
-      else settled(shot);
+      else {
+        controls.target.copy(look);
+        controls.enabled = shot !== "screen";
+        if (controls.enabled) controls.update();
+        settled(shot);
+      }
     };
     step(started);
   }
@@ -148,6 +231,9 @@ export function mountWorkstation(
   return {
     move,
     destroy() {
+      controls.dispose();
+      cancelAnimationFrame(orbitFrame);
+      canvas.removeEventListener("wheel", wheel, true);
       observer.disconnect();
       cancelAnimationFrame(animation);
       cancelAnimationFrame(tick);

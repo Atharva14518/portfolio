@@ -13,16 +13,22 @@ export default function ConsolePage() {
     setEmbedded(inside);
     if (!inside) return;
     function click(event: MouseEvent) {
-      if (event.target instanceof Element && event.target.closest("button,a"))
+      if (event.detail === 0)
+        window.parent.postMessage("paperdesk:click", location.origin);
+    }
+    function press(event: PointerEvent) {
+      if (event.isPrimary && event.button === 0)
         window.parent.postMessage("paperdesk:click", location.origin);
     }
     function key(event: KeyboardEvent) {
       if (!event.repeat && event.target instanceof HTMLInputElement)
         window.parent.postMessage("paperdesk:key", location.origin);
     }
+    document.addEventListener("pointerdown", press, true);
     document.addEventListener("click", click, true);
     document.addEventListener("keydown", key, true);
     return () => {
+      document.removeEventListener("pointerdown", press, true);
       document.removeEventListener("click", click, true);
       document.removeEventListener("keydown", key, true);
     };
@@ -30,7 +36,7 @@ export default function ConsolePage() {
   if (embedded === null)
     return (
       <main className="startup">
-        <section className="post-log">PAPERDESK / FIRMWARE</section>
+        <section className="post-log">authatharv firmware</section>
       </main>
     );
   if (!embedded) return <Home />;

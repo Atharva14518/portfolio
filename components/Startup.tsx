@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-const checks = ["Desk renderer", "Wide-view fallback", "Typefaces"];
+
 export function Startup({
   start,
   muted,
@@ -10,70 +10,77 @@ export function Startup({
   muted: boolean;
   toggle: () => void;
 }) {
-  const [lines, setLines] = useState<Record<string, string>>({}),
-    [prompt, setPrompt] = useState(false);
+  const [transcript, setTranscript] = useState("");
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    let active = true;
+    let live = true;
+    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
     const poster = new Image();
     poster.src = "/workstation-wide.webp";
-    const tasks = [
-      import("./workstation/view"),
-      poster.decode(),
-      document.fonts.ready,
+    const report = (p: Promise<unknown>) =>
+      p.then(
+        () => "ok",
+        () => "fallback",
+      );
+    const reports = [
+      report(import("./workstation/view")),
+      report(poster.decode()),
+      report(document.fonts.ready),
     ];
-    const delay = (ms: number) =>
-      new Promise<void>((resolve) => setTimeout(resolve, ms));
-    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    void Promise.all(
-      tasks.map(async (task, i) => {
-        let result = "READY";
-        try {
-          await task;
-        } catch {
-          result = "FALLBACK";
+    let buffer = "";
+    async function type(line: string) {
+      for (let i = 0; live && i < line.length; i += 4) {
+        buffer += line.slice(i, i + 4);
+        if (!instant) {
+          setTranscript(buffer);
+          await wait(22);
         }
-        if (!instant) await delay(220 * (i + 1));
-        if (active) setLines((old) => ({ ...old, [checks[i]]: result }));
-      }),
-    ).then(async () => {
-      if (!instant) await delay(850);
-      if (active) setPrompt(true);
-    });
+      }
+      buffer += "\n";
+      if (live) setTranscript(buffer);
+    }
+    async function boot() {
+      await type("> power on");
+      for (const [i, label] of [
+        "3D display driver",
+        "Recovery image",
+        "Character set",
+      ].entries()) {
+        const status = await reports[i];
+        if (!live) return;
+        await type(label.padEnd(24, ".") + " " + status);
+      }
+      await type("> mount portfolio");
+      if (live) setReady(true);
+    }
+    void boot();
     return () => {
-      active = false;
+      live = false;
     };
   }, []);
   return (
-    <main className="startup">
-      {prompt ? (
-        <section className="power-panel">
-          <div className="power-label">PAPERDESK / CONSOLE</div>
-          <h1>Portfolio workstation</h1>
-          <div className="power-actions">
-            <button autoFocus onClick={start}>
-              Start session ↵
-            </button>
-            <button aria-pressed={!muted} onClick={toggle}>
-              Sound {muted ? "off" : "on"}
-            </button>
-          </div>
-        </section>
-      ) : (
-        <section className="post-log" role="status">
-          <div className="power-label">PAPERDESK / FIRMWARE</div>
-          <h1>Power-on diagnostics</h1>
-          <dl>
-            {checks.map((label) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{lines[label] ?? "…"}</dd>
-              </div>
-            ))}
-          </dl>
-          <p>
-            {Object.keys(lines).length} / {checks.length} checks complete
-          </p>
-        </section>
+    <main className="firmware">
+      <header>
+        <img src="/authatharv-crt.svg" width="38" height="38" alt="" />
+        <h1>authatharv</h1>
+      </header>
+      <pre aria-hidden="true">
+        {transcript}
+        <span className="beam">▌</span>
+      </pre>
+      <div role="status" className="sr-only">
+        {ready ? "Workstation ready" : "Starting workstation"}
+      </div>
+      {ready && (
+        <div className="firmware-actions">
+          <button onClick={start} autoFocus>
+            Start session ↵
+          </button>
+          <button aria-pressed={!muted} onClick={toggle}>
+            Sound {muted ? "off" : "on"}
+          </button>
+        </div>
       )}
     </main>
   );

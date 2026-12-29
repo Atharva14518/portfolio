@@ -3,7 +3,9 @@ import { contact, type AppName } from "../src/content";
 export type WindowName = Exclude<AppName, "Resume.pdf" | "GitHub">;
 type Entry = { name: WindowName; minimized: boolean };
 function useManager() {
-  const [windows, set] = useState<Entry[]>([]);
+  const [windows, set] = useState<Entry[]>([
+    { name: "Portfolio", minimized: false },
+  ]);
   function close(name: WindowName) {
     set((prev) => prev.filter((w) => w.name !== name));
   }

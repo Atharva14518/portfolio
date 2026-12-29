@@ -63,7 +63,9 @@ function Workspace({ recruiter, shutdown }: Actions) {
                 viewBox="0 0 32 32"
                 aria-hidden="true"
               >
-                <path d={iconPaths[i]} />
+                <path
+                  d={iconPaths[i] ?? "M2 5h28v21H2z M2 10h28 M8 15h14 M8 20h10"}
+                />
               </svg>
               {app}
             </button>

@@ -41,6 +41,7 @@ export function DeskScene({ read }: { read: () => void }) {
           () => setBusy(false),
           fail,
           () => move("screen"),
+          () => move("desk"),
         );
         setReady(true);
       })
@@ -108,6 +109,11 @@ export function DeskScene({ read }: { read: () => void }) {
         >
           ← {shot === "screen" ? "Back to desk" : "Wide view"}
         </button>
+      )}
+      {shot !== "screen" && !fallback && (
+        <small className="orbit-guide">
+          Drag to orbit · Scroll or pinch to zoom
+        </small>
       )}
       {shot !== "screen" && (
         <button className="text-entry" onClick={read}>
