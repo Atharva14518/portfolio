@@ -1,5 +1,5 @@
 import { motion, useDragControls } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useWindows, type WindowName } from "./WindowManager";
 import { views } from "./Sections";
 export function Window({
@@ -16,12 +16,14 @@ export function Window({
   const { open, close, minimize, focused } = useWindows(),
     controls = useDragControls(),
     initial = useRef(order);
+  const [maximized, setMaximized] = useState(false);
   const View = views[name];
   return (
     <motion.section
       aria-label={name}
       inert={hidden}
       data-app={name}
+      data-maximized={maximized}
       className={"window " + (focused === name ? "focused" : "")}
       drag
       dragListener={false}
@@ -47,14 +49,31 @@ export function Window({
     >
       <header
         onPointerDown={(e) => {
-          if (e.target === e.currentTarget && window.innerWidth >= 768)
+          if (
+            !maximized &&
+            e.target === e.currentTarget &&
+            window.innerWidth >= 768
+          )
             controls.start(e);
         }}
       >
-        {name === "Portfolio" ? "authatharv / portfolio" : name}
+        <img
+          className="window-icon"
+          src="/authatharv-crt.svg"
+          alt=""
+          width="17"
+          height="17"
+        />
+        {name === "Portfolio" ? "authatharv — Portfolio Explorer" : name}
         <span />
         <button aria-label={"Minimize " + name} onClick={() => minimize(name)}>
           −
+        </button>
+        <button
+          aria-label={(maximized ? "Restore " : "Maximize ") + name}
+          onClick={() => setMaximized(!maximized)}
+        >
+          {maximized ? "❐" : "□"}
         </button>
         <button aria-label={"Close " + name} onClick={() => close(name)}>
           ×
