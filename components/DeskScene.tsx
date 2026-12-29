@@ -1,25 +1,119 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
-import { profile } from "../src/content";
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { mountWorkstation, Shot } from "./workstation/view";
 
-export function DeskScene({ enter, read }: { enter: () => void; read: () => void }) {
-  const [zoom, setZoom] = useState(false);
-  const reduced = useReducedMotion();
+export function DeskScene({ read }: { read: () => void }) {
+  const host = useRef<HTMLDivElement>(null);
+  const controller = useRef<ReturnType<typeof mountWorkstation> | null>(null);
+  const frame = useRef<HTMLIFrameElement | null>(null);
+  const [shot, setShot] = useState<Shot>("wide"),
+    [busy, setBusy] = useState(false);
+  const [fallback, setFallback] = useState(false),
+    [ready, setReady] = useState(false);
+  const move = useCallback((next: Shot) => {
+    setShot(next);
+    if (controller.current) {
+      setBusy(true);
+      controller.current.move(next);
+    }
+  }, []);
+  useEffect(() => {
+    let active = true;
+    const element = document.createElement("iframe");
+    element.src = "/console/";
+    element.title = "Portfolio desktop";
+    element.tabIndex = -1;
+    frame.current = element;
+    function fail() {
+      if (!active) return;
+      controller.current?.destroy();
+      controller.current = null;
+      setFallback(true);
+      setReady(true);
+      setBusy(false);
+    }
+    import("./workstation/view")
+      .then(({ mountWorkstation }) => {
+        if (!active || !host.current) return;
+        controller.current = mountWorkstation(
+          host.current,
+          element,
+          () => setBusy(false),
+          fail,
+          () => move("screen"),
+        );
+        setReady(true);
+      })
+      .catch(fail);
+    return () => {
+      active = false;
+      controller.current?.destroy();
+      controller.current = null;
+      element.remove();
+    };
+  }, [move]);
+  useEffect(() => {
+    if (fallback && host.current && frame.current)
+      host.current.append(frame.current);
+    if (frame.current) {
+      frame.current.tabIndex = shot === "screen" && !busy ? 0 : -1;
+      frame.current.inert = shot !== "screen" || busy;
+    }
+  }, [fallback, shot, busy, ready]);
+  useEffect(() => {
+    function receive(event: MessageEvent) {
+      if (
+        event.origin !== location.origin ||
+        event.source !== frame.current?.contentWindow
+      )
+        return;
+      if (event.data === "paperdesk:shutdown") {
+        move("wide");
+        if (frame.current) frame.current.src = "/console/";
+      }
+    }
+    window.addEventListener("message", receive);
+    return () => window.removeEventListener("message", receive);
+  }, [move]);
   return (
-    <main className="studio" onPointerMove={event => {
-      if (reduced || zoom || event.pointerType !== "mouse") return;
-      event.currentTarget.style.setProperty("--dx", (event.clientX / window.innerWidth - .5) * 14 + "px");
-      event.currentTarget.style.setProperty("--dy", (event.clientY / window.innerHeight - .5) * 8 + "px");
-    }}>
-      <motion.div className="camera" animate={{scale: zoom ? 4.8 : 1}} transition={{duration: reduced ? 0 : 1.05, ease:[.55,.04,.3,1]}} onAnimationComplete={()=>{if(zoom) enter()}}>
-        <div className="plate">
-          <img src="/workstation.webp" width="1536" height="1024" alt="A beige CRT and mechanical keyboard on a walnut desk at dusk" fetchPriority="high" />
-          <button className="crt-login" aria-label="Enter the desktop" onClick={()=>reduced ? enter() : setZoom(true)}>
-            <span className="phosphor"><span className="crt-label">PERSONAL WORKSTATION</span><strong>{profile.name}.exe</strong><span className="crt-enter">{zoom ? "Starting session…" : "› Start session"}<i aria-hidden="true"/></span></span>
-          </button>
-        </div>
-      </motion.div>
-      <button className="reader-link" onClick={read}>Open text portfolio ↗</button>
+    <main
+      className="atelier"
+      data-shot={shot}
+      data-ready={ready}
+      data-flat={fallback}
+      data-engaged={shot === "screen" && !busy}
+    >
+      <div className="world-viewport" ref={host} />
+      {shot !== "screen" && (
+        <button
+          className={shot === "wide" ? "approach-control" : "monitor-control"}
+          disabled={!ready || busy}
+          onClick={() => move(shot === "wide" ? "desk" : "screen")}
+        >
+          <span>
+            {!ready
+              ? "Preparing workstation…"
+              : shot === "wide"
+                ? "Approach workstation"
+                : "Use the computer"}{" "}
+            <i aria-hidden="true">↗</i>
+          </span>
+        </button>
+      )}
+      {shot !== "wide" && (
+        <button
+          className="step-out"
+          disabled={busy}
+          onClick={() => move(shot === "screen" ? "desk" : "wide")}
+        >
+          ← {shot === "screen" ? "Back to desk" : "Wide view"}
+        </button>
+      )}
+      {shot !== "screen" && (
+        <button className="text-entry" onClick={read}>
+          Text portfolio
+        </button>
+      )}
     </main>
   );
 }

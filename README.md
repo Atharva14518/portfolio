@@ -8,10 +8,10 @@ Use Node.js 22 or newer. Run `npm ci`, then `npm run dev`. Open http://localhost
 
 ## Customize
 
-Edit `src/content.ts` for the profile, skills, experience, projects, publications, stickers and contact links. Add your own PDF at `public/resume.pdf` to activate the résumé link.
+Edit `src/content.ts` for the profile, skills, experience, projects, publications and contact links. Add your own PDF at `public/resume.pdf` to activate the résumé link.
 
 ## Navigation
 
-Select Start session on the CRT to enter the desktop, or open the text portfolio directly. Double-click an icon with a mouse, tap on mobile, or focus an icon and press Enter. Drag a title bar to move its window. Restore minimized windows from the taskbar. Escape closes the Start menu or the focused window.
+Select **Approach workstation** or click the opening scene to move to the desk. Click the CRT or **Use the computer** to operate its desktop. **Back to desk** pulls the camera out and keeps open windows in place. Double-click an icon with a mouse or tap it on a phone. Drag a window by its title bar and restore minimized windows from the taskbar.
 
-Choose Recruiter mode from Start or the mobile banner for a scrollable portfolio. Shut down from Start to return to the workstation. The desk uses a compressed original workstation image with parallax and respects reduced-motion preferences.
+Choose **Text portfolio** for a direct reading view. **Shut down** resets the session and returns to the wide shot. Three.js renders the original geometry in `components/workstation/model.ts`. The live desktop at `/console/` occupies the monitor surface. Devices without WebGL get static views and the same desktop. Reduced-motion mode switches camera positions immediately.
