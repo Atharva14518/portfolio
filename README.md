@@ -4,7 +4,7 @@ A frontend-only portfolio built with Next.js App Router, TypeScript, Tailwind CS
 
 ## Run locally
 
-Use Node.js 22 or newer. Run `npm ci`, then `npm run dev`. Open http://localhost:3000. Use `npm run build` and `npm start` for a production preview.
+Use Node.js 22 or newer. Run `npm ci`, then `npm run dev`. Open http://localhost:3000. Use `npm run build` to export the production site into `out/`. Preview it with `python3 -m http.server 8080 --directory out`.
 
 ## Customize
 
