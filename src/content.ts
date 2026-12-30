@@ -9,8 +9,8 @@ export const profile = {
 export const about = {
   paragraphs: [
     "I grew up in Nanded, where I went to primary school. Now I live in Pune and I’m in my third year of computer engineering at Vishwakarma Institute of Technology.",
-    "I’m exploring what AI can do when it has to work with real constraints. For Wild Quest, I built a voice-driven hiking companion that runs on my laptop even when the trail has no internet connection.",
-    "I watch a lot of cricket and football. A question I kept coming back to during the World Cup was whether the underdog really had a chance. I turned that into a project, comparing team rankings with expected goals and match results to estimate the odds of an upset.",
+    "I’m exploring what AI can do when it has to work with real constraints. I’m especially interested in what a model can do locally when an internet connection isn’t available.",
+    "I watch a lot of cricket and football. A question I kept coming back to during the World Cup was whether the underdog really had a chance.",
   ],
   photos: [
     {
@@ -51,38 +51,7 @@ export interface Project {
   description: string;
   tags: string[];
 }
-export const projects: Project[] = [
-  {
-    title: "Recall",
-    description:
-      "I built a shared workspace where people collaborate with planner, executor and reviewer agents on long-running tasks. Recall placed in the top ten at the Moss hackathon in Bangalore.",
-    tags: ["LangGraph", "FastAPI", "React"],
-  },
-  {
-    title: "Wild Quest",
-    description:
-      "A voice-only game master turns a hiking trail into a spoken adventure. Speech recognition, narration and the language model all run on-device.",
-    tags: ["whisper.cpp", "Local LLM", "Offline TTS"],
-  },
-  {
-    title: "DermAI",
-    description:
-      "I trained a model to classify three skin types from images, then used vector search to retrieve recommendations. Caching embeddings sped up repeat queries.",
-    tags: ["scikit-learn", "LanceDB", "Python"],
-  },
-  {
-    title: "World Cup Upset Predictor",
-    description:
-      "A football forecasting project that brings team rankings, shot quality and historical results into one model and explains its predictions with SHAP.",
-    tags: ["Random forest", "SHAP", "Football"],
-  },
-  {
-    title: "SecureIQ",
-    description:
-      "Our hackathon team built a privacy-first security dashboard with local explanations and a phishing detector tuned to scams reported in India.",
-    tags: ["Ollama", "React", "FastAPI"],
-  },
-];
+export const projects: Project[] = [];
 export const publications = [
   {
     title:

@@ -18,16 +18,18 @@ export default function ConsolePage() {
     }
     function press(event: PointerEvent) {
       if (event.isPrimary && event.button === 0)
-        window.parent.postMessage("paperdesk:click", location.origin);
+        window.parent.postMessage(event.type === "pointerup" ? "paperdesk:release" : "paperdesk:click", location.origin);
     }
     function key(event: KeyboardEvent) {
       if (!event.repeat && event.target instanceof HTMLInputElement)
         window.parent.postMessage("paperdesk:key", location.origin);
     }
+    document.addEventListener("pointerup", press, true);
     document.addEventListener("pointerdown", press, true);
     document.addEventListener("click", click, true);
     document.addEventListener("keydown", key, true);
     return () => {
+      document.removeEventListener("pointerup", press, true);
       document.removeEventListener("pointerdown", press, true);
       document.removeEventListener("click", click, true);
       document.removeEventListener("keydown", key, true);

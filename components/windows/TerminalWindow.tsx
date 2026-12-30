@@ -6,7 +6,7 @@ export function TerminalWindow() {
   const replies: Record<string, string> = {
     help: "help  whoami  projects  contact  clear",
     whoami: profile.name + " / " + profile.role,
-    projects: projects.map((p) => p.title).join(", "),
+    projects: projects.map((p) => p.title).join(", ") || "No projects listed yet.",
     contact: contact.email,
   };
   return (

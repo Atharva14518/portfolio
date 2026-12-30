@@ -58,6 +58,7 @@ function Workspace({ recruiter, shutdown }: Actions) {
             >
               <svg
                 className="file-symbol"
+                data-icon={app}
                 viewBox="0 0 32 32"
                 aria-hidden="true"
               >

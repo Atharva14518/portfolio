@@ -3,6 +3,7 @@ import { projects, type Project } from "../../src/content";
 import { ProjectDetail } from "./ProjectDetail";
 export function ProjectsWindow() {
   const [detail, set] = useState<Project | null>(null);
+  if (!projects.length) return <p>No projects listed yet.</p>;
   return detail ? (
     <>
       <button onClick={() => set(null)}>← Projects</button>

@@ -1088,3 +1088,44 @@ time small {
     max-width: 220px;
   }
 }
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("/type/YoungSerif-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Special Elite";
+  src: url("/type/SpecialElite-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+.explorer-page {
+  color: #292629;
+  background: radial-gradient(ellipse at 15% 20%, #fbf8eb, transparent 57%),
+    radial-gradient(ellipse at 95% 65%, #e3edeb, transparent 65%), #f9f8f4;
+  font: 16px/1.5 "Special Elite", "Courier New", monospace;
+}
+.explorer-cover { background: transparent; }
+.explorer-cover h1, .explorer-section article > h2:first-child, .bio-intro h2 {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+.explorer-section article > h2:first-child { font-size: clamp(34px, 5vw, 56px); }
+.explorer-cover p, .explorer-cover button, .section-tabs button {
+  font-family: "Special Elite", "Courier New", monospace;
+}
+.explorer-cover button, .section-tabs button, .explorer-section a {
+  color: #664286;
+}
+.explorer-cover button, .section-tabs button {
+  font-size: 15px;
+  font-weight: bold;
+}
+.file-symbol { stroke: #222933; filter: drop-shadow(1px 2px 0 #204a50); }
+.file-symbol[data-icon="Showcase"] { fill: #80caff; }
+.file-symbol[data-icon="Crease Clock"] { fill: #ffb467; }
+.file-symbol[data-icon="Pass Map"] { fill: #8fd47e; }
+.file-symbol[data-icon="Resume.pdf"] { fill: #ffdb88; }
+.file-symbol[data-icon="GitHub"] { fill: #cca6fd; }
+.file-symbol[data-icon="Terminal"] { fill: #243445; stroke: #92e9bd; }

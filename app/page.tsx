@@ -29,6 +29,7 @@ export default function Home() {
         event.source !== document.querySelector("iframe")?.contentWindow
       )
         return;
+      if (event.data === "paperdesk:release") graph.tick(false, true);
       if (event.data === "paperdesk:click" || event.data === "paperdesk:key")
         graph.tick(event.data === "paperdesk:key");
     }

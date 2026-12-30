@@ -3,6 +3,7 @@ export function workstationSound() {
   let context: AudioContext | undefined;
   let output: GainNode | undefined;
   let noise: AudioBuffer | undefined;
+  const clips = new Map<string, AudioBuffer>();
   let muted = false;
   function gain() {
     if (context && output)
@@ -26,22 +27,44 @@ export function workstationSound() {
       const samples = noise.getChannelData(0);
       for (let i = 0; i < samples.length; i++)
         samples[i] = Math.random() * 2 - 1;
-      const fan = context.createBufferSource();
-      fan.buffer = noise;
-      fan.loop = true;
-      const filter = context.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 560;
-      const level = context.createGain();
-      level.gain.value = 0.065;
-      fan.connect(filter).connect(level).connect(output);
-      fan.start();
+      const ctx = context;
+      const bus = output;
+      for (const name of ["mouse_down", "mouse_up", "office"]) {
+        void fetch("/sound/" + name + ".mp3")
+          .then(response => {
+            if (!response.ok) throw new Error("Audio unavailable");
+            return response.arrayBuffer();
+          })
+          .then(bytes => ctx.decodeAudioData(bytes))
+          .then(buffer => {
+            if (ctx.state === "closed") return;
+            clips.set(name, buffer);
+            if (name !== "office") return;
+            const room = ctx.createBufferSource();
+            room.buffer = buffer;
+            room.loop = true;
+            const volume = ctx.createGain();
+            volume.gain.value = 0.14;
+            room.connect(volume).connect(bus);
+            room.start();
+          })
+          .catch(() => {});
+      }
       gain();
     }
     if (context.state === "suspended") void context.resume().catch(() => {});
   }
-  function tick(key = false) {
+  function tick(key = false, release = false) {
     if (!context || !output || !noise || muted || document.hidden) return;
+    const clip = !key && clips.get(release ? "mouse_up" : "mouse_down");
+    if (clip) {
+      const sample = context.createBufferSource();
+      sample.buffer = clip;
+      sample.connect(output);
+      sample.onended = () => sample.disconnect();
+      sample.start();
+      return;
+    }
     const now = context.currentTime;
     const source = context.createBufferSource();
     source.buffer = noise;
