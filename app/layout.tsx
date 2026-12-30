@@ -10,7 +10,7 @@ const mono = localFont({
   variable: "--mono",
 });
 export const metadata: Metadata = {
-  title: "authatharv",
+  title: "Atharv Bacchewar",
   icons: { icon: "/authatharv-crt.svg" },
   description: "An interactive portfolio desktop.",
 };

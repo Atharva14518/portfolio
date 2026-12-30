@@ -4,7 +4,7 @@ export type WindowName = Exclude<AppName, "Resume.pdf" | "GitHub">;
 type Entry = { name: WindowName; minimized: boolean };
 function useManager() {
   const [windows, set] = useState<Entry[]>([
-    { name: "Portfolio", minimized: false },
+    { name: "Showcase", minimized: false },
   ]);
   function close(name: WindowName) {
     set((prev) => prev.filter((w) => w.name !== name));
@@ -15,12 +15,17 @@ function useManager() {
     );
   }
   function open(name: AppName) {
-    if (name === "Resume.pdf" || name === "GitHub") {
-      window.location.assign(
-        name === "Resume.pdf"
-          ? contact.resumeUrl
-          : (contact.links.find((l) => l.label === "GitHub")?.url ?? "#"),
-      );
+    if (name === "Resume.pdf") {
+      const link = document.createElement("a");
+      link.href = contact.resumeUrl;
+      link.download = "Atharv-Bacchewar-Resume.pdf";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      return;
+    }
+    if (name === "GitHub") {
+      window.open(contact.links[0].url, "_blank", "noopener,noreferrer");
       return;
     }
     set((prev) => [

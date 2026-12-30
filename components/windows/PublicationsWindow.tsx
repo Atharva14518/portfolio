@@ -8,8 +8,11 @@ export function PublicationsWindow() {
             {p.year} / {p.venue}
           </small>
           <h3>
-            <a href={p.link}>{p.title} ↗</a>
+            <a target="_blank" rel="noopener noreferrer" href={p.link}>
+              {p.title} ↗
+            </a>
           </h3>
+          <p>{p.description}</p>
         </article>
       ))}
     </>

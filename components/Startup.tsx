@@ -63,7 +63,7 @@ export function Startup({
     <main className="firmware">
       <header>
         <img src="/authatharv-crt.svg" width="38" height="38" alt="" />
-        <h1>authatharv</h1>
+        <h1>Atharv Bacchewar</h1>
       </header>
       <pre aria-hidden="true">
         {transcript}

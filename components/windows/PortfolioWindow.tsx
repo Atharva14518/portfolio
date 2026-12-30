@@ -42,7 +42,9 @@ export function PortfolioWindow() {
           <div className="explorer-cover">
             <img src="/authatharv-crt.svg" width="62" height="62" alt="" />
             <h1>{profile.name}</h1>
-            <p>Personal portfolio</p>
+            <p>
+              {profile.role} · {profile.location}
+            </p>
             <nav aria-label="Portfolio sections">
               {sections.map((s) => (
                 <button key={s} onClick={() => setPage(s)}>

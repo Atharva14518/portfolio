@@ -11,7 +11,7 @@ export function TerminalWindow() {
   };
   return (
     <div className="terminal">
-      <p>authatharv shell · type help</p>
+      <p>Atharv Bacchewar shell · type help</p>
       <pre aria-live="polite">{lines.join("\n")}</pre>
       <form
         onSubmit={(e) => {

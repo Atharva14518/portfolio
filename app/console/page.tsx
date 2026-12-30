@@ -36,7 +36,7 @@ export default function ConsolePage() {
   if (embedded === null)
     return (
       <main className="startup">
-        <section className="post-log">authatharv firmware</section>
+        <section className="post-log">Atharv Bacchewar firmware</section>
       </main>
     );
   if (!embedded) return <Home />;

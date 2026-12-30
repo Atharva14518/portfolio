@@ -64,7 +64,7 @@ export function Window({
           width="17"
           height="17"
         />
-        {name === "Portfolio" ? "authatharv — Portfolio Explorer" : name}
+        {name === "Showcase" ? "Atharv Bacchewar — Showcase" : name}
         <span />
         <button aria-label={"Minimize " + name} onClick={() => minimize(name)}>
           −

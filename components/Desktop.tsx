@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { apps, profile } from "../src/content";
+import { shortcuts, profile } from "../src/content";
 import { WindowManager, useWindows } from "./WindowManager";
 import { Window } from "./Window";
 import { StartMenu } from "./StartMenu";
 import { Taskbar } from "./Taskbar";
 type Actions = { recruiter: () => void; shutdown: () => void };
 const iconPaths = [
-  "M3 5h26v21H3z M7 10h7v7H7z M6 21h10 M19 11h6 M19 16h6",
-  "M3 10h26v16H3z M11 10V6h10v4 M3 16h26 M13 16v3h6v-3",
-  "M2 8h11l3 3h13v15H2z M3 14h24",
-  "M4 5h10l2 3 2-3h10v20H18l-2 2-2-2H4z M16 8v18",
-  "M3 7h26v18H3z M3 8l13 10L29 8",
+  "M2 4h28v21H2z M2 9h28 M10 29h12 M16 25v4",
+  "M4 21l13-13 5 5L9 26z M21 10l5-6 M23 22h5v5h-5z",
+  "M3 5h26v22H3z M16 5v22 M3 11h6v10H3 M29 11h-6v10h6",
   "M7 3h12l7 7v19H7z M19 3v8h7 M11 16h11 M11 21h8",
   "M8 6v18 M8 18c12 0 15-2 15-9 M5 4h6v5H5z M20 4h6v5h-6z M5 23h6v5H5z",
   "M2 5h28v22H2z M6 11l5 5-5 5 M15 21h7",
@@ -42,7 +40,7 @@ function Workspace({ recruiter, shutdown }: Actions) {
           {profile.name}
         </div>
         <div className="icon-grid">
-          {apps.map((app, i) => (
+          {shortcuts.map((app, i) => (
             <button
               aria-label={app}
               key={app}

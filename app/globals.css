@@ -733,7 +733,7 @@ time small {
 .window.focused header {
   background: #324f65;
 }
-.window[data-app="Portfolio"] {
+.window[data-app="Showcase"] {
   left: 18%;
   top: 6%;
   width: 77%;
@@ -741,13 +741,13 @@ time small {
   max-height: 88%;
   background: #f8f6ec;
 }
-.window[data-app="Portfolio"] .window-body {
+.window[data-app="Showcase"] .window-body {
   padding: 0;
   flex: 1;
   display: grid;
 }
 @media (max-width: 767px) {
-  .window[data-app="Portfolio"] {
+  .window[data-app="Showcase"] {
     inset: 9% 3% auto;
     width: 94%;
     height: 72%;
@@ -803,7 +803,7 @@ time small {
 .window-icon {
   pointer-events: none;
 }
-.window[data-app="Portfolio"] {
+.window[data-app="Showcase"] {
   background: #d5d7d0;
   inset: 4% auto auto 13%;
   width: 84%;
@@ -819,7 +819,7 @@ time small {
   margin: 0 !important;
   transform: none !important;
 }
-.window[data-app="Portfolio"] .window-body {
+.window[data-app="Showcase"] .window-body {
   min-height: 0;
   overflow: hidden;
 }
@@ -930,7 +930,7 @@ time small {
   background: #355f4d;
 }
 @media (max-width: 767px) {
-  .window[data-app="Portfolio"] {
+  .window[data-app="Showcase"] {
     inset: 9% 2% auto;
     width: 96%;
     height: 84%;
@@ -940,5 +940,151 @@ time small {
   }
   .explorer-cover nav {
     gap: 10px 14px;
+  }
+}
+
+.bio-intro {
+  display: grid;
+  grid-template-columns: minmax(100px, 34%) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+.bio-page figure {
+  margin: 0;
+}
+.bio-page figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px double #758781;
+}
+.bio-page figcaption {
+  font: 12px var(--mono);
+  color: #45584e;
+  padding-top: 5px;
+}
+.bio-page p {
+  max-width: 70ch;
+}
+.bio-page .event-photo {
+  max-width: 480px;
+  margin: 18px 0;
+}
+.arcade {
+  max-width: 540px;
+  margin: auto;
+  font: 14px/1.5 var(--mono);
+  color: #213536;
+}
+.arcade h2 {
+  font:
+    700 32px Georgia,
+    serif;
+}
+.arcade > button {
+  background: #ecebdc;
+  border: 2px outset #e6e7da;
+  padding: 7px 12px;
+}
+.arcade button:disabled {
+  cursor: default;
+}
+.cricket-lane {
+  height: 100px;
+  background: linear-gradient(
+    0deg,
+    #497560 0 22%,
+    #d2ae79 22% 77%,
+    #497560 77%
+  );
+  position: relative;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.crease {
+  position: absolute;
+  top: 22%;
+  bottom: 23%;
+  left: 70%;
+  width: 12%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f9eed8 0 2px,
+    transparent 2px 6px
+  );
+  border-inline: 2px solid #f9eed8;
+}
+.delivery {
+  position: absolute;
+  top: 42%;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #982b2d;
+  border: 2px solid #fff5df;
+  animation: delivery var(--delivery-time) linear forwards;
+}
+@keyframes delivery {
+  from {
+    left: 0;
+  }
+  to {
+    left: 99%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade .delivery {
+    animation: delivery var(--delivery-time) linear forwards !important;
+  }
+}
+.scorecard {
+  display: flex;
+  gap: 5px;
+  margin: 10px 0;
+}
+.scorecard span {
+  width: 28px;
+  text-align: center;
+  border: 1px solid #74897e;
+  background: #fbf7ea;
+}
+.football-field {
+  width: min(100%, 300px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 3px double #e7f4d8;
+  background: repeating-linear-gradient(0deg, #406b55 0 20%, #50785f 20% 40%);
+  padding: 6px;
+}
+.football-field button {
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px solid #cadac04d;
+  font-size: 19px;
+  color: #e9f3d9;
+}
+.football-field .pass-option {
+  border: 2px dashed #ffdf7b;
+  color: #ffdf7b;
+}
+.football-field .has-ball {
+  background: #ffffff34;
+}
+.football-field .past-pass {
+  color: #9cbba4;
+}
+@media (min-width: 768px) {
+  .icon-grid {
+    grid-template-rows: repeat(6, minmax(49px, min(11vh, 78px)));
+    gap: 2px;
+  }
+}
+@media (max-width: 520px) {
+  .bio-intro {
+    grid-template-columns: 1fr;
+  }
+  .bio-intro figure {
+    max-width: 220px;
   }
 }
